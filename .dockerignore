@@ -1,0 +1,6 @@
+Lavalink.jar
+plugins/
+logs/
+.git/
+*.log
+*.jar
