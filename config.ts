@@ -163,8 +163,8 @@ export const config = {
 
   search: {
     maxResults: 10,
-    defaultSource: ['jiosaavn', 'gaana', 'bandcamp'],
-    unifiedSources: ['jiosaavn', 'gaana'],
+    defaultSource: ['spotify', 'deezer', 'jiosaavn', 'gaana', 'bandcamp'],
+    unifiedSources: ['spotify', 'deezer', 'jiosaavn', 'gaana'],
     resolveExternalLinks: false,
     fetchChannelInfo: false
   },
