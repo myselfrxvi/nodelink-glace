@@ -4,8 +4,10 @@ RUN apk add --no-cache git
 
 WORKDIR /app
 
-# Clone NodeLink v3.9.0
+# Clone NodeLink v3.9.0 and apply ISRC-skip patch for JioSaavn/Gaana + Apple Music fallback
 RUN git clone --branch v3.9.0 --depth 1 https://github.com/PerformanC/NodeLink.git .
+COPY patch-isrc.mjs ./patch-isrc.mjs
+RUN node patch-isrc.mjs && rm patch-isrc.mjs
 
 # Install dependencies and update @toddynnn/voice-opus at build time so NodeLink doesn't run npm install at runtime
 RUN npm install --allow-git=all --ignore-scripts && \
