@@ -23,7 +23,6 @@ During the Docker build, `patch-isrc.mjs` patches NodeLink so JioSaavn and Gaana
 | `Dockerfile` | Clones NodeLink `v3.9.0`, installs dependencies, applies `patch-isrc.mjs`, and starts `src/index.ts`. |
 | `config.ts` | NodeLink configuration (single-process mode, port `25582` or `$PORT`, disabled YouTube/SoundCloud). |
 | `patch-isrc.mjs` | Build-time patch for ISRC fallback behavior in JioSaavn, Gaana, and Apple Music. |
-| `application.yml` | Legacy Lavalink v4 configuration kept for reference (not used by the Docker image). |
 
 ## Environment Variables
 

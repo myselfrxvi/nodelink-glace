@@ -1,5 +1,8 @@
 Lavalink.jar
 plugins/
 logs/
+node_modules/
+.cache/
+.env
 *.jar
 *.log
