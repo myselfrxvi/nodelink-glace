@@ -28,4 +28,10 @@ patchFile(
   '    let searchResult = await sources.searchWithDefault(\n      decodedTrack.isrc ? `"${decodedTrack.isrc}"` : query\n    )\n    if (searchResult.loadType !== \'search\' || searchResult.data.length === 0) {\n      searchResult = await sources.searchWithDefault(query)\n    }'
 )
 
-console.log('Patched jiosaavn.ts, gaana.ts, and applemusic.ts')
+patchFile(
+  'src/utils.ts',
+  '  const CHECK_INTERVAL_MS = 10 * 60 * 1000 // 10 minutes',
+  '  return\n  const CHECK_INTERVAL_MS = 10 * 60 * 1000 // 10 minutes'
+)
+
+console.log('Patched jiosaavn.ts, gaana.ts, applemusic.ts, and utils.ts')

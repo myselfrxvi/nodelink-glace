@@ -9,9 +9,9 @@ RUN git clone --branch v3.9.0 --depth 1 https://github.com/PerformanC/NodeLink.g
 COPY patch-isrc.mjs ./patch-isrc.mjs
 RUN node patch-isrc.mjs && rm patch-isrc.mjs
 
-# Install dependencies and update @toddynnn/voice-opus at build time so NodeLink doesn't run npm install at runtime
+# Install dependencies and update core packages at build time (runtime auto-update is disabled in patch-isrc.mjs)
 RUN npm install --allow-git=all --ignore-scripts && \
-    npm install @toddynnn/voice-opus@latest --no-save --allow-git=all --ignore-scripts
+    npm install @toddynnn/voice-opus@latest github:PerformanC/voice --no-save --allow-git=all --ignore-scripts
 
 # Copy custom configuration (YouTube & SoundCloud disabled; JioSaavn + Gaana + Spotify + Apple Music + Bandcamp + FloweryTTS)
 COPY config.ts ./config.ts
